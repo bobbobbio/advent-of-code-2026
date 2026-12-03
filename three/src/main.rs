@@ -48,14 +48,6 @@ fn part_one(map: Grid<Cell>) -> u64 {
     count
 }
 
-fn is_tree(map: &Grid<Cell>, y: usize, x: usize) -> bool {
-    if y >= map.height() || x >= map.width() {
-        return false;
-    }
-
-    map[y][x].is_tree()
-}
-
 fn check_for_square2(map: &Grid<Cell>, t1_y: usize, t1_x: usize, t2_y: usize, t2_x: usize) -> bool {
     let Some(x) = t2_x.checked_sub(t1_x) else {
         return false;
@@ -77,7 +69,14 @@ fn check_for_square2(map: &Grid<Cell>, t1_y: usize, t1_x: usize, t2_y: usize, t2
         return false;
     };
 
-    is_tree(map, br_y, br_x) && is_tree(map, bl_y, bl_x)
+    let Some(br) = map.get(br_y, br_x) else {
+        return false;
+    };
+    let Some(bl) = map.get(bl_y, bl_x) else {
+        return false;
+    };
+
+    br.is_tree() && bl.is_tree()
 }
 
 #[part_two]
