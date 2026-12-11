@@ -1165,6 +1165,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "seven"
+version = "0.1.0"
+dependencies = [
+ "advent",
+ "combine",
+ "derive_more",
+ "parse",
+ "strum",
+]
+
+[[package]]
 name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
